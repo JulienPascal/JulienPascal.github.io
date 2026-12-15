@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Source Themes Academic 4.1.0">
+  <meta name="generator" content="Hugo 0.169.0">
+
+  
+
+  
+  
+  
+  
+  
+    
+    
+    
+  
+  
+
+  <meta name="author" content="Julien Pascal, PhD">
+
+  
+  
+  
+    
+  
+  <meta name="description" content="By serendipity, I encountered a log-concave probability mass function (pmf) in some theoretical work. One result would be true, conditional on one inequality that was (to the best of my knowledge) not yet established. None of the existing variance upper bounds for finitely supported r.v. would be sharp enough for my purpose. Little did I know that this would lead me to study the upper bound for the variance of \(X\), where \(X\) is has discrete log-concave pmf on a finite support \(\{0, 1, ..., n-1\}\).">
+
+  
+  <link rel="alternate" hreflang="en-us" href="https://julienpascal.github.io/post/log_concave_pmf/">
+
+  
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+  
+  
+  <meta name="theme-color" content="#2962ff">
+  
+
+  
+  
+  
+  
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha256-eSi1q2PG6J7g7ib17yAaWMcrr5GrtohYChqibrV7PBE=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css" integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.0/css/all.css" integrity="sha384-aOkxzJ5uQz7WBObEZcHvV5JvRW3TUc2rNPA7pe3AwnsUohiw1Vj2Rgx2KSOkF5+h" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.2.5/jquery.fancybox.min.css" integrity="sha256-ygkqlh3CYSUri3LhQxzdcm0n1EQvH2Y+U5S2idbLtxs=" crossorigin="anonymous">
+
+    
+    
+    
+      
+    
+    
+      
+      
+        
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/github.min.css" crossorigin="anonymous" title="hl-light">
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/styles/dracula.min.css" crossorigin="anonymous" title="hl-dark" disabled>
+        
+      
+    
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.2.0/leaflet.css" integrity="sha512-M2wvCLH6DSRazYeZRIm1JnYyh22purTM+FDB5CsyxtQJYeKq83arPe5wgbNmcFXGqiSH2XR8dT/fJISVA1r/zQ==" crossorigin="anonymous">
+    
+
+    
+
+  
+
+  
+  
+  <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Montserrat:400,700|Roboto:400,400italic,700|Roboto+Mono">
+  
+
+  <link rel="stylesheet" href="/styles.css">
+  
+
+  
+  
+  
+
+  
+
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/img/icon.png">
+  <link rel="apple-touch-icon" type="image/png" href="/img/icon-192.png">
+
+  <link rel="canonical" href="https://julienpascal.github.io/post/log_concave_pmf/">
+
+  
+  
+  
+  
+    
+    
+  
+  <meta property="twitter:card" content="summary">
+  
+  <meta property="twitter:site" content="@Juli3nPascal">
+  <meta property="twitter:creator" content="@Juli3nPascal">
+  
+  <meta property="og:site_name" content="Julien Pascal">
+  <meta property="og:url" content="https://julienpascal.github.io/post/log_concave_pmf/">
+  <meta property="og:title" content="A sharp variance upper bound for log-concave distributions | Julien Pascal">
+  <meta property="og:description" content="By serendipity, I encountered a log-concave probability mass function (pmf) in some theoretical work. One result would be true, conditional on one inequality that was (to the best of my knowledge) not yet established. None of the existing variance upper bounds for finitely supported r.v. would be sharp enough for my purpose. Little did I know that this would lead me to study the upper bound for the variance of \(X\), where \(X\) is has discrete log-concave pmf on a finite support \(\{0, 1, ..., n-1\}\)."><meta property="og:image" content="https://julienpascal.github.io/img/icon-192.png">
+  <meta property="og:locale" content="en-us">
+  
+  <meta property="article:published_time" content="2026-12-12T08:00:00&#43;01:00">
+  
+  <meta property="article:modified_time" content="2026-12-12T08:00:00&#43;01:00">
+  
+
+  
+
+  
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BSZS1F0NHL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BSZS1F0NHL');
+</script>
+
+
+
+  <title>A sharp variance upper bound for log-concave distributions | Julien Pascal</title>
+
+</head>
+<body id="top" data-spy="scroll" data-target="#TableOfContents" data-offset="71" >
+  <aside class="search-results" id="search">
+  <div class="container">
+    <section class="search-header">
+
+      <div class="row no-gutters justify-content-between mb-3">
+        <div class="col-6">
+          <h1>Search</h1>
+        </div>
+        <div class="col-6 col-search-close">
+          <a class="js-search" href="#"><i class="fas fa-times-circle text-muted" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div id="search-box">
+        
+        <input name="q" id="search-query" placeholder="Search..." autocapitalize="off"
+        autocomplete="off" autocorrect="off" role="textbox" spellcheck="false" type="search">
+        
+      </div>
+
+    </section>
+    <section class="section-search-results">
+
+      <div id="search-hits">
+        
+      </div>
+
+    </section>
+  </div>
+</aside>
+
+
+<nav class="navbar navbar-light fixed-top navbar-expand-lg py-0" id="navbar-main">
+  <div class="container">
+
+    
+      <a class="navbar-brand" href="/">Julien Pascal</a>
+      
+      <button type="button" class="navbar-toggler" data-toggle="collapse"
+              data-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span><i class="fas fa-bars"></i></span>
+      </button>
+      
+
+    
+    <div class="collapse navbar-collapse" id="navbar">
+
+      
+      
+      <ul class="navbar-nav mr-auto">
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#about">
+            
+            <span>Home</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#projects">
+            
+            <span>Projects</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#publications">
+            
+            <span>Publications</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#posts">
+            
+            <span>Posts</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#teaching">
+            
+            <span>Teaching</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#computing">
+            
+            <span>Computing</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/#contact">
+            
+            <span>Contact</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+        
+
+        
+        
+        
+          
+        
+
+        <li class="nav-item">
+          <a class="nav-link" href="/pdf/Julien_Pascal_Academic_Resume.pdf">
+            
+            <span>Academic Resume</span>
+            
+          </a>
+        </li>
+
+        
+        
+
+      
+      </ul>
+      <ul class="navbar-nav ml-auto">
+      
+
+        
+
+        
+        <li class="nav-item">
+          <a class="nav-link js-search" href="#"><i class="fas fa-search" aria-hidden="true"></i></a>
+        </li>
+        
+
+        
+
+        
+        <li class="nav-item">
+          <a class="nav-link js-dark-toggle" href="#"><i class="fas fa-moon" aria-hidden="true"></i></a>
+        </li>
+        
+
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+
+<article class="article" itemscope itemtype="http://schema.org/Article">
+
+  
+
+
+
+
+
+
+
+
+
+
+
+
+  
+
+  
+  
+  
+<div class="article-container pt-3">
+  <h1 itemprop="name">A sharp variance upper bound for log-concave distributions</h1>
+
+  
+
+  
+    
+
+
+
+<meta content="2026-12-12 08:00:00 &#43;0100 CET" itemprop="datePublished">
+<meta content="2026-12-12 08:00:00 &#43;0100 CET" itemprop="dateModified">
+
+<div class="article-metadata">
+
+  
+  
+
+  
+  <span class="article-date">
+    
+    
+      
+    
+    <time>Dec 12, 2026</time>
+  </span>
+  
+
+  
+
+  
+  <span class="middot-divider"></span>
+  <span class="article-reading-time">
+    17 min read
+  </span>
+  
+
+  
+  
+
+  
+
+  
+    
+<div class="share-box" aria-hidden="true">
+  <ul class="share">
+    <li>
+      <a class="twitter"
+         href="https://twitter.com/intent/tweet?text=A%20sharp%20variance%20upper%20bound%20for%20log-concave%20distributions&amp;url=https%3a%2f%2fjulienpascal.github.io%2fpost%2flog_concave_pmf%2f"
+         target="_blank" rel="noopener">
+        <i class="fab fa-twitter"></i>
+      </a>
+    </li>
+    <li>
+      <a class="facebook"
+         href="https://www.facebook.com/sharer.php?u=https%3a%2f%2fjulienpascal.github.io%2fpost%2flog_concave_pmf%2f"
+         target="_blank" rel="noopener">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+    </li>
+    <li>
+      <a class="linkedin"
+         href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fjulienpascal.github.io%2fpost%2flog_concave_pmf%2f&amp;title=A%20sharp%20variance%20upper%20bound%20for%20log-concave%20distributions"
+         target="_blank" rel="noopener">
+        <i class="fab fa-linkedin-in"></i>
+      </a>
+    </li>
+    <li>
+      <a class="weibo"
+         href="http://service.weibo.com/share/share.php?url=https%3a%2f%2fjulienpascal.github.io%2fpost%2flog_concave_pmf%2f&amp;title=A%20sharp%20variance%20upper%20bound%20for%20log-concave%20distributions"
+         target="_blank" rel="noopener">
+        <i class="fab fa-weibo"></i>
+      </a>
+    </li>
+    <li>
+      <a class="email"
+         href="mailto:?subject=A%20sharp%20variance%20upper%20bound%20for%20log-concave%20distributions&amp;body=https%3a%2f%2fjulienpascal.github.io%2fpost%2flog_concave_pmf%2f">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </li>
+  </ul>
+</div>
+
+
+  
+
+</div>
+
+    
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+
+
+  
+</div>
+
+
+
+  <div class="article-container">
+
+    <div class="article-style" itemprop="articleBody">
+      <p>By serendipity, I encountered a log-concave probability mass function (pmf) in some theoretical work. One result would be true, conditional on one inequality that was (to the best of my knowledge) not yet established. None of the existing variance upper bounds for finitely supported r.v. would be sharp enough for my purpose. Little did I know that this would lead me to study the upper bound for the variance of \(X\), where \(X\) is has discrete log-concave pmf on a finite support \(\{0, 1, ..., n-1\}\).</p>
+<p>Log-concave distributions/sequences arise naturally in a surprisingly large number of disciplines (probability, statistics, optimization, machine learning, econometrics and economics, etc.). See <a href="https://link.springer.com/article/10.1007/s00199-004-0514-4#citeas" target="_blank" rel="noopener">Mark Bagnoli and Ted Bergstrom (2005)</a> for a review of the economics literature, and <a href="https://arxiv.org/abs/1404.5886" target="_blank" rel="noopener">Saumard and Wellner (2014)</a> for a review of the statistics literature.</p>
+<h3 id="definition-log-concavity">Definition: log-concavity</h3>
+<p>Let \(n\geq 2\), and let \(X\) take values in \(\{0,1,\ldots,n-1\}\), with probability mass function (pmf) \(p=(p_0,\ldots,p_{n-1})\).</p>
+<p>The pmf is log-concave if:</p>
+<ol>
+<li>
+\[ p_k^2\geq p_{k-1}p_{k&#43;1}, \quad \text{for every } 1 \leq k \leq n-2,\]</li>
+<li>
+\[ p_ip_k&gt;0\implies p_j&gt;0 \qquad\text{for all }0\leq i\leq j\leq k\leq n-1. \tag{1}\]</li>
+</ol>
+<p>The second condition in (1) is the no-internal-zeros condition that ensures that the support is a contiguous set of integers, ruling out distributions with &ldquo;gaps&rdquo; in their support such as \(p=(1/2,0,0,1/2)\).</p>
+<p>Many standard distributions obey property (1), for instance, the discrete uniform distribution (\(p_k = \frac{1}{n} \rightarrow \frac{p_{k&#43;1}}{p_k} = 1\)), the binomial distribution (\(X \sim \operatorname{Binomial}(n-1,p) \rightarrow \frac{p_{k&#43;1}}{p_k} = \frac{n-1-k}{k&#43;1}\frac{p}{1-p}\)), or the (truncated) Poisson distribution (\(\frac{p_{k&#43;1}}{p_k}= \frac{\lambda}{k&#43;1})\), etc. One cool feature of log-concavity is that it also plays well with non-parametric settings. What follows is an example where one can deduce log-concavity from first principles, without having to characterize the underlying functional forms.</p>
+<h3 id="example-1-a-finite-capacity-queueing-system">Example 1: a finite-capacity queueing system</h3>
+<p>Let&rsquo;s consider a service system with limited capacity, for example a call center. Let \(X\) denote the number of customers in the system at a randomly selected time:</p>
+\[X\in\{0,1,\ldots,n-1\}.\]<p>In equilibrium, the stationary probabilities satisfy the detailed-balance equations:
+</p>
+\[p_k\lambda_k=p_{k&#43;1}\mu_{k&#43;1}\tag{2},\]<p>where \(\lambda_k\) is the arrival rate when there are \(k\) customers in the system and \(\mu_k\) is the departure rate when there are \(k\) customers in the system.</p>
+<p>In essence, Equation (2) is a &ldquo;flow in = flow out&rdquo; type of condition, see <a href="https://ia601403.us.archive.org/13/items/in.ernet.dli.2015.134547/2015.134547.Queueing-Systems-Volume-1-Theory.pdf" target="_blank" rel="noopener">Chapter 3 of Kleinrock (1975)</a>.</p>
+<p>Let&rsquo;s assume that the arrival rate of new customers is decreasing in the number of current customers, because of congestion effects (more waiting time before reaching someone in the call center: more people hang up the phone), while the total service capacity for current customers does not decrease:
+</p>
+\[ \lambda_{k&#43;1}\leq\lambda_k \]<p>
+</p>
+\[ \mu_{k&#43;1}\geq\mu_k \tag{3}\]<p>Hence, we have:
+</p>
+\[
+\frac{p_{k&#43;1}}{p_k} = \frac{\lambda_k}{\mu_{k&#43;1}} \leq \frac{\lambda_{k-1}}{\mu_{k}} = \frac{p_{k}}{p_{k-1}}  \Longrightarrow \boxed{p_{k&#43;1} p_{k-1} \leq p_{k}^2}. 
+\]<p>Note that we <em>can</em> make more assumptions, but we <em>don&rsquo;t have to</em>. For example, as in <a href="%28https://ia601403.us.archive.org/13/items/in.ernet.dli.2015.134547/2015.134547.Queueing-Systems-Volume-1-Theory.pdf%29">section 3.3 of Kleinrock (1975)</a>, we can assume that \(\lambda_k = \frac{\alpha}{k&#43;1}\) and \(\mu_k=\mu\), then we end up with a truncated Poisson distribution for the number of customers.</p>
+<h3 id="example-2-modelling-consumer-inattention">Example 2: modelling consumer inattention</h3>
+<p>Let&rsquo;s now look at an example in the economics literature. In <a href="https://www.jstor.org/stable/10.1086/677253" target="_blank" rel="noopener">&ldquo;Competing for Consumer Inattention&rdquo;</a>, the authors investigate a seemingly counterintuitive possibility: can consumers benefit from being <strong>less</strong> attentive to prices?  The answer is, surprisingly, &ldquo;yes&rdquo;. In their setting, limited consumer attention creates competition across markets, which can offset the good &ldquo;deals&rdquo; missed by consumers because of inattention.</p>
+<p>The authors introduce a discrete random variable \(K\in\{0,1,\ldots,M\}\), representing the number of markets a consumer can inspect. They consider \(\alpha_k=\Pr(K=k)\), where \(\alpha_k\) is the fraction of consumers who can inspect \(k\) markets. On page 1214, the authors introduce the log-concavity assumption on the &ldquo;partial attention distribution&rdquo;:
+</p>
+\[
+\alpha_k^2\geq\alpha_{k-1}\alpha_{k&#43;1}, \qquad k=2,\ldots,M-1.
+\]<p>The authors justify this assumption by noting that randomly occurring emergencies may affect attention: &ldquo;consumers start with \(M\) units of attention but can lose up to \(M-1\) of them because of independent, exogenously occurring emergencies (the consumer’s washing machine breaks down, his child gets the flu, his boss asks for overtime, etc).&rdquo;</p>
+<h3 id="known-upper-bounds">Known upper bounds</h3>
+<p>There are already numerous upper bounds established for Var(X) where \(X\) takes values in \(\{0,1,\ldots,n-1\}\). Because the support is bounded, <a href="https://en.wikipedia.org/wiki/Popoviciu%27s_inequality_on_variances" target="_blank" rel="noopener">Popoviciu&rsquo;s inequality</a> gives us \(\operatorname{Var}(X)\le (n-1)^2/4\). But we can do much better by using the pmf&rsquo;s <em>shape</em>.</p>
+<p>It is also well-known that a log-concave pmf (with &ldquo;no internal zeros&rdquo;) is <strong>unimodal</strong>. This easily follows from considering the nonincreasing ratios \(r_k \equiv \frac{p_k}{p_{k-1}} \geq \frac{p_{k&#43;1}}{p_k} = r_{k&#43;1}\). Using unimodality, we get (<a href="https://www.impan.pl/en/publishing-house/journals-and-series/applicationes-mathematicae/all/27/4/111557/variance-upper-bounds-and-a-probability-inequality-for-discrete-unimodality" target="_blank" rel="noopener">Ageel (2000)</a>, corollary 2.4, for \(n\geq2\)):
+</p>
+\[ Var(X) \leq \frac{(n-1)^2}{9}&#43;\frac{n-1}{6} \leq \frac{n^2 - 1}{9}.\]<p>
+In the <strong>special case</strong> where the mean is also the midpoint, we get:
+</p>
+\[Var(X) \leq \displaystyle\frac{n^2-1}{12}.\]<p>
+These are the discrete-case counterparts of the bounds for continuous unimodal densities established by <a href="https://www.jstor.org/stable/2239561" target="_blank" rel="noopener">Jacobson (1969)</a>, who proved \(Var(X) \leq (b-a)^2/9\). The bound can be improved to \((b-a)^2/12\) <strong>under additional assumptions</strong> (e.g. symmetry, median = mean, or mode = mean, etc.; <a href="https://www.sciencedirect.com/science/article/abs/pii/0167715285900410" target="_blank" rel="noopener">Seaman et al (1985)</a>, <a href="https://www.sciencedirect.com/science/article/abs/pii/0167715286900428" target="_blank" rel="noopener">1986</a>).</p>
+<p>Interestingly, <strong>log-concavity alone gives us the \(1/12\) factor</strong>, without having to impose these extra constraints.</p>
+<h2 id="ii-a-sharp-variance-upper-bound-for-log-concave-pmfs">II. A sharp variance upper bound for log-concave pmfs</h2>
+<h3 id="a-theorem">A. Theorem</h3>
+<div class="alert alert-block alert-info">
+If $X$ is log-concave on $\{0,1,\dots,n-1\}$, $n\ge1$, then $Var(X)\le (n^2-1)/12$, with equality if and only if $X$ is uniform on $\{0,1,\dots,n-1\}$.
+</div>
+<p>To the best of my knowledge, this inequality is new (see forum requests <a href="https://mathoverflow.net/questions/248015/largest-possible-variance-for-log-concave-distributions-on-a-bounded-interval" target="_blank" rel="noopener">here</a> and <a href="https://math.stackexchange.com/questions/5018838/bound-on-variance-for-logconcave-density" target="_blank" rel="noopener">here</a>). Let me just give a sketch of the proof. For a rigorous treatment, see the preprint <a href="https://zenodo.org/records/25183281" target="_blank" rel="noopener">here</a>.</p>
+<h3 id="sketch-of-the-proof">Sketch of the proof</h3>
+<h4 id="step-1-mean-matched-log-affine-pmfs">Step 1: mean-matched log-affine pmfs</h4>
+<p>Let \(n\geq 2\). Consider a non-degenerate log-concave r.v. \(X\) on \(\{0,1,\dots,n-1\}\). Non-degeneracy implies that: \(0 &lt; E[X] &lt; n-1\). Consider now the family of &ldquo;extended&rdquo; truncated geometric pmfs \((P_\theta)_{\theta\in\mathbb R}\) on \(\{0,\ldots,n-1\}\) with \(n\geq 2\):
+</p>
+\[
+p_k(\theta) = \frac{e^{\theta k}}{Z_n(\theta)}, \qquad k\in\{0,\ldots,n-1\}, \quad Z_n(\theta)=\sum_{k=0}^{n-1}e^{\theta k}, \quad \theta\in\mathbb R,
+\]<p>
+(&ldquo;extended&rdquo; because \(\theta\in\mathbb R\), not just \(\theta&lt;0\)). The map \(\theta \mapsto E[X_{\theta}] \) is continuous and strictly increasing on \(\mathbb{R}\), with limits \(\lim_{\theta \to -\infty}  E[X_{\theta}] = 0\) and \(\lim_{\theta \to \infty} E[X_{\theta}]  = n-1\). Hence, there exists a unique \(\theta\) such that \(E(X) = E(X_{\theta})\). The mean-matched log-affine Theorem 2.3 of <a href="https://academic.oup.com/imrn/article-abstract/2026/4/rnag023/8489234" target="_blank" rel="noopener">Marsiglietti and Melbourne (2026)</a> gives us: \(X\preceq_{\mathrm{cx}}X_\theta\), hence: \(Var(X) \leq Var(X_\theta).\)</p>
+<h4 id="step-2-variance-maximization">Step 2: variance maximization</h4>
+<p>The second step is to show that \(Var(X_\theta) \leq Var(X_0)\) (e.g. using <a href="https://www.google.lu/books/edition/Analytic_Inequalities/fpzzCAAAQBAJ?hl=en&amp;gbpv=1&amp;dq=analytic%20inequalities%20Lazarevic&amp;pg=PA270&amp;printsec=frontcover" target="_blank" rel="noopener">Lazarevic&rsquo;s inequality</a>). Note that \(X_0\) is uniformly distributed on \(\{0,1,\ldots, n-1\}\), hence \(Var(X_0)=\frac{n^2 - 1}{12}\). In a nutshell: \(Var(X) \leq Var(X_\theta) \leq Var(X_0) = \frac{n^2 - 1}{12}\).</p>
+<p><strong>Remark</strong>: if \(X\) is degenerate, then \(Var(X) = 0\), and the inequality \(Var(X)\le (n^2-1)/12\) holds trivially. (also trivial case for \(n=1\)).</p>
+<h3 id="b-numerical-illustration">B. Numerical illustration</h3>
+<p>A picture is worth a thousand words. So let me illustrate the above theorem. Let&rsquo;s take a bunch of log-concave pmfs, calculate \(Var(X)\) and compare it with \((n^2 -1)/12\).</p>
+<p>The plot below shows that, for a log-concave r.v. \(X\) on \((0, 1, \ldots, n-1)\):</p>
+<ol>
+<li>its variance cannot exceed the variance of the mean-matched log-affine r.v. \(X_\theta\): \(Var(X) \leq Var(X_\theta)\),</li>
+<li>\(Var(X_\theta) \leq Var(X_0) = (n^2-1)/12\).</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> pandas <span style="color:#66d9ef">as</span> pd
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> sys
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> scipy <span style="color:#f92672">import</span> stats
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> scipy.optimize <span style="color:#f92672">import</span> brentq
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.pyplot <span style="color:#66d9ef">as</span> plt
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> matplotlib.lines <span style="color:#f92672">import</span> Line2D
+</span></span><span style="display:flex;"><span><span style="color:#f92672">from</span> matplotlib.patches <span style="color:#f92672">import</span> Patch
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> matplotlib.colors <span style="color:#66d9ef">as</span> mcolors
+</span></span><span style="display:flex;"><span><span style="color:#f92672">import</span> seaborn <span style="color:#66d9ef">as</span> sns
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Controlling fontsizes</span>
+</span></span><span style="display:flex;"><span>SMALL_SIZE <span style="color:#f92672">=</span> <span style="color:#ae81ff">12</span>
+</span></span><span style="display:flex;"><span>MEDIUM_SIZE <span style="color:#f92672">=</span> SMALL_SIZE <span style="color:#f92672">+</span> <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>BIGGER_SIZE <span style="color:#f92672">=</span>  SMALL_SIZE <span style="color:#f92672">+</span> <span style="color:#ae81ff">4</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Plot settings</span>
+</span></span><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>rcParams<span style="color:#f92672">.</span>update({
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;figure.dpi&#34;</span>: <span style="color:#ae81ff">300</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;savefig.dpi&#34;</span>: <span style="color:#ae81ff">600</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;savefig.bbox&#34;</span>: <span style="color:#e6db74">&#34;tight&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;savefig.pad_inches&#34;</span>: <span style="color:#ae81ff">0.02</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;font.size&#34;</span>: MEDIUM_SIZE,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;axes.linewidth&#34;</span>: <span style="color:#ae81ff">0.8</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;lines.linewidth&#34;</span>: <span style="color:#ae81ff">2.0</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;hatch.linewidth&#34;</span>: <span style="color:#ae81ff">0.6</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;legend.frameon&#34;</span>: <span style="color:#66d9ef">True</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;legend.facecolor&#34;</span>: <span style="color:#e6db74">&#34;white&#34;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;legend.framealpha&#34;</span>: <span style="color:#ae81ff">1.0</span>,
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>})
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># set seed</span>
+</span></span><span style="display:flex;"><span>rng <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>random<span style="color:#f92672">.</span>default_rng(<span style="color:#ae81ff">1234</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>n <span style="color:#f92672">=</span> <span style="color:#ae81ff">11</span> <span style="color:#75715e"># size of the support {0, 1, ..., n-1}.</span>
+</span></span><span style="display:flex;"><span>N <span style="color:#f92672">=</span> <span style="color:#ae81ff">1000</span> <span style="color:#75715e"># number of random draws for each family</span>
+</span></span><span style="display:flex;"><span>N_envelope <span style="color:#f92672">=</span> <span style="color:#ae81ff">10000</span> <span style="color:#75715e"># nb points for upper enveloppe</span>
+</span></span><span style="display:flex;"><span>k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(n)
+</span></span><span style="display:flex;"><span>d <span style="color:#f92672">=</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Palette ggplot2-ish style</span>
+</span></span><span style="display:flex;"><span>C <span style="color:#f92672">=</span> sns<span style="color:#f92672">.</span>color_palette(<span style="color:#e6db74">&#34;Set2&#34;</span>, n_colors<span style="color:#f92672">=</span><span style="color:#ae81ff">7</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">moments</span>(p):
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Calculate mean and variance from pmf (p0, p1, ..., p_{n-1})</span>
+</span></span><span style="display:flex;"><span>    p <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>asarray(p)
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Safety check: pmf must sum up 1</span>
+</span></span><span style="display:flex;"><span>    total <span style="color:#f92672">=</span> p<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> np<span style="color:#f92672">.</span>isclose(total, <span style="color:#ae81ff">1.0</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Probabilities must sum to 1.0, got </span><span style="color:#e6db74">{</span>total<span style="color:#e6db74">}</span><span style="color:#e6db74">.&#34;</span>)
+</span></span><span style="display:flex;"><span>    k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(len(p))
+</span></span><span style="display:flex;"><span>    mu <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>average(k, weights<span style="color:#f92672">=</span>p)
+</span></span><span style="display:flex;"><span>    var <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>average((k <span style="color:#f92672">-</span> mu) <span style="color:#f92672">**</span> <span style="color:#ae81ff">2</span>, weights<span style="color:#f92672">=</span>p)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> mu, var
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">tg_envelope</span>(n, thetas):
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Truncated geom upper envelope.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Return (mean, var) of the truncated geometric Z_theta on {0, 1, ..., n-1}.</span>
+</span></span><span style="display:flex;"><span>    k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(n)
+</span></span><span style="display:flex;"><span>    out <span style="color:#f92672">=</span> []
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> th <span style="color:#f92672">in</span> thetas:
+</span></span><span style="display:flex;"><span>        lw <span style="color:#f92672">=</span> th <span style="color:#f92672">*</span> k
+</span></span><span style="display:flex;"><span>        w <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>exp(lw <span style="color:#f92672">-</span> lw<span style="color:#f92672">.</span>max())
+</span></span><span style="display:flex;"><span>        w <span style="color:#f92672">/=</span> w<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>        out<span style="color:#f92672">.</span>append(moments(w))
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> np<span style="color:#f92672">.</span>array(out)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">trunc</span>(w):
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e">#Transform into proper pmf. (sum up to 1)</span>
+</span></span><span style="display:flex;"><span>    w <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>asarray(w, float)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> w <span style="color:#f92672">/</span> w<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">binomial</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> stats<span style="color:#f92672">.</span>binom<span style="color:#f92672">.</span>pmf(k, d, rng<span style="color:#f92672">.</span>uniform())
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">poisson</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> trunc(stats<span style="color:#f92672">.</span>poisson<span style="color:#f92672">.</span>pmf(k, logu(<span style="color:#ae81ff">0.05</span>, <span style="color:#ae81ff">3</span> <span style="color:#f92672">*</span> n)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">poisson_binomial</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Poission binomial</span>
+</span></span><span style="display:flex;"><span>    a, b <span style="color:#f92672">=</span> logu(<span style="color:#ae81ff">0.2</span>, <span style="color:#ae81ff">5</span>), logu(<span style="color:#ae81ff">0.2</span>, <span style="color:#ae81ff">5</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> stats<span style="color:#f92672">.</span>poisson_binom<span style="color:#f92672">.</span>pmf(k, rng<span style="color:#f92672">.</span>beta(a, b, d))
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">negbin</span>():
+</span></span><span style="display:flex;"><span>     <span style="color:#75715e"># Negative binomial parametrized by shape r and mean m</span>
+</span></span><span style="display:flex;"><span>    r, m <span style="color:#f92672">=</span> logu(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">30</span>), logu(<span style="color:#ae81ff">0.05</span>, <span style="color:#ae81ff">3</span> <span style="color:#f92672">*</span> n)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> trunc(stats<span style="color:#f92672">.</span>nbinom<span style="color:#f92672">.</span>pmf(k, r, r <span style="color:#f92672">/</span> (r <span style="color:#f92672">+</span> m)))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">betabinom</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Beta-binomial(d, alpha, beta): a binomial whose p is itself Beta-distributed.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># alpha, beta &gt;= 1 keeps it log-concave.</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> stats<span style="color:#f92672">.</span>betabinom<span style="color:#f92672">.</span>pmf(k, d, logu(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">50</span>), logu(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">50</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">hypergeom</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Draw d items without replacement from a population of M items,</span>
+</span></span><span style="display:flex;"><span>    M <span style="color:#f92672">=</span> d <span style="color:#f92672">+</span> int(round(logu(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">500</span>)))
+</span></span><span style="display:flex;"><span>    K <span style="color:#f92672">=</span> int(rng<span style="color:#f92672">.</span>integers(<span style="color:#ae81ff">0</span>, M <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>))
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> stats<span style="color:#f92672">.</span>hypergeom<span style="color:#f92672">.</span>pmf(k, M, K, d)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">gauss</span>():
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Discretized Gaussian: p_k \propto exp(-(k - mu)^2 / (2 s^2)) on 0..n-1</span>
+</span></span><span style="display:flex;"><span>    mu, s <span style="color:#f92672">=</span> rng<span style="color:#f92672">.</span>uniform(<span style="color:#f92672">-</span><span style="color:#ae81ff">0.5</span> <span style="color:#f92672">*</span> n, <span style="color:#ae81ff">1.5</span> <span style="color:#f92672">*</span> n), logu(<span style="color:#ae81ff">0.1</span>, <span style="color:#ae81ff">3</span> <span style="color:#f92672">*</span> n)
+</span></span><span style="display:flex;"><span>    lw <span style="color:#f92672">=</span> <span style="color:#f92672">-</span><span style="color:#ae81ff">0.5</span> <span style="color:#f92672">*</span> ((k <span style="color:#f92672">-</span> mu) <span style="color:#f92672">/</span> s) <span style="color:#f92672">**</span> <span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> trunc(np<span style="color:#f92672">.</span>exp(lw <span style="color:#f92672">-</span> lw<span style="color:#f92672">.</span>max()))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Envelope curve: (mean, var) of the truncated geometric for N_envelope values of</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># theta in [-40, 40]. No need to sort values, since the mean increases with theta (see Lemma 1).</span>
+</span></span><span style="display:flex;"><span>env <span style="color:#f92672">=</span> tg_envelope(n, np<span style="color:#f92672">.</span>linspace(<span style="color:#f92672">-</span><span style="color:#ae81ff">40</span>, <span style="color:#ae81ff">40</span>, N_envelope))
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Variance of the discrete uniform on {0, 1, ..., n-1}:</span>
+</span></span><span style="display:flex;"><span>bound <span style="color:#f92672">=</span> (n <span style="color:#f92672">*</span> n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">/</span> <span style="color:#ae81ff">12</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Log-uniform sampler, so small and large scales get sampled equally often</span>
+</span></span><span style="display:flex;"><span>logu <span style="color:#f92672">=</span> <span style="color:#66d9ef">lambda</span> lo, hi: <span style="color:#ae81ff">10</span> <span style="color:#f92672">**</span> rng<span style="color:#f92672">.</span>uniform(np<span style="color:#f92672">.</span>log10(lo), np<span style="color:#f92672">.</span>log10(hi))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Binomial(d, p) as p goes 0 -&gt; 1: mean = d*p, var = d*p*(1-p),</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># which traces a parabola peaking at var = d/4 when mean = d/2.</span>
+</span></span><span style="display:flex;"><span>p_grid <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>linspace(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">1</span>, N_envelope)
+</span></span><span style="display:flex;"><span>binom_mv <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([moments(stats<span style="color:#f92672">.</span>binom<span style="color:#f92672">.</span>pmf(k, d, p)) <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> p_grid])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Truncated Poisson as lambda goes from 0.001 to 200 (log-spaced).</span>
+</span></span><span style="display:flex;"><span>lam <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>geomspace(<span style="color:#ae81ff">1e-3</span>, <span style="color:#ae81ff">200</span>, N_envelope)
+</span></span><span style="display:flex;"><span>pois_mv <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([moments(trunc(stats<span style="color:#f92672">.</span>poisson<span style="color:#f92672">.</span>pmf(k, l))) <span style="color:#66d9ef">for</span> l <span style="color:#f92672">in</span> lam])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># multi-parameter families -&gt; points (slot, marker)</span>
+</span></span><span style="display:flex;"><span>scatter <span style="color:#f92672">=</span> [(<span style="color:#e6db74">&#34;Poisson-binomial&#34;</span>, poisson_binomial, <span style="color:#ae81ff">1</span>, <span style="color:#e6db74">&#34;o&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;Neg. binomial, truncated (r ≥ 1)&#34;</span>, negbin, <span style="color:#ae81ff">3</span>, <span style="color:#e6db74">&#34;s&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;Beta-binomial (α, β ≥ 1)&#34;</span>, betabinom, <span style="color:#ae81ff">4</span>, <span style="color:#e6db74">&#34;^&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;Hypergeometric&#34;</span>, hypergeom, <span style="color:#ae81ff">5</span>, <span style="color:#e6db74">&#34;D&#34;</span>),
+</span></span><span style="display:flex;"><span>    (<span style="color:#e6db74">&#34;Discretized Gaussian, truncated&#34;</span>, gauss, <span style="color:#ae81ff">6</span>, <span style="color:#e6db74">&#34;v&#34;</span>),]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># For each family, draw N random pmfs and store their (mean, var) pairs.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># pts[name] is an (N, 2) array. Extra p / p.sum() makes sure sum up to 1.</span>
+</span></span><span style="display:flex;"><span>pts <span style="color:#f92672">=</span> {}
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> name, f, _, _ <span style="color:#f92672">in</span> scatter:
+</span></span><span style="display:flex;"><span>    pts[name] <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([moments(p <span style="color:#f92672">/</span> p<span style="color:#f92672">.</span>sum()) <span style="color:#66d9ef">for</span> p <span style="color:#f92672">in</span> (f() <span style="color:#66d9ef">for</span> _ <span style="color:#f92672">in</span> range(N))])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>fig, ax <span style="color:#f92672">=</span> plt<span style="color:#f92672">.</span>subplots(dpi<span style="color:#f92672">=</span><span style="color:#ae81ff">300</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Rank clouds by variance spread (widest = 0). Use the rank for zorder so the</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># widest cloud is drawn underneath, while the creation order (which sets the</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># legend order) stays the same as the `scatter` list.</span>
+</span></span><span style="display:flex;"><span>by_spread <span style="color:#f92672">=</span> sorted(scatter, key<span style="color:#f92672">=</span><span style="color:#66d9ef">lambda</span> s: <span style="color:#f92672">-</span>np<span style="color:#f92672">.</span>ptp(pts[s[<span style="color:#ae81ff">0</span>]][:, <span style="color:#ae81ff">1</span>]))
+</span></span><span style="display:flex;"><span>rank <span style="color:#f92672">=</span> {name: r <span style="color:#66d9ef">for</span> r, (name, <span style="color:#f92672">*</span>_) <span style="color:#f92672">in</span> enumerate(by_spread)}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Create artists in the order they should appear in the legend</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(binom_mv[:, <span style="color:#ae81ff">0</span>], binom_mv[:, <span style="color:#ae81ff">1</span>], color<span style="color:#f92672">=</span>C[<span style="color:#ae81ff">0</span>], lw<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>, zorder<span style="color:#f92672">=</span><span style="color:#ae81ff">3</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Binomial(n-1, p)&#34;</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(pois_mv[:, <span style="color:#ae81ff">0</span>], pois_mv[:, <span style="color:#ae81ff">1</span>], color<span style="color:#f92672">=</span>C[<span style="color:#ae81ff">2</span>], lw<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>, zorder<span style="color:#f92672">=</span><span style="color:#ae81ff">3</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Poisson(λ), truncated&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Scatterplots</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> name, _, slot, mk <span style="color:#f92672">in</span> scatter:
+</span></span><span style="display:flex;"><span>    M <span style="color:#f92672">=</span> pts[name]
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>scatter(M[:, <span style="color:#ae81ff">0</span>], M[:, <span style="color:#ae81ff">1</span>], s<span style="color:#f92672">=</span><span style="color:#ae81ff">7</span>, marker<span style="color:#f92672">=</span>mk, color<span style="color:#f92672">=</span>C[slot], alpha<span style="color:#f92672">=</span><span style="color:#ae81ff">0.45</span>, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>, zorder<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">0.01</span> <span style="color:#f92672">*</span> rank[name], label<span style="color:#f92672">=</span>name)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Upper envelope (mean-matched geometric)</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>plot(env[:, <span style="color:#ae81ff">0</span>], env[:, <span style="color:#ae81ff">1</span>], lw<span style="color:#f92672">=</span><span style="color:#ae81ff">2</span>, zorder<span style="color:#f92672">=</span><span style="color:#ae81ff">4</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;Truncated geometric (bound)&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Upper bound for Var(X)</span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>axhline(bound, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, ls<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;--&#34;</span>, zorder<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;(n²-1)/12&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>text(n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>, bound <span style="color:#f92672">+</span> <span style="color:#ae81ff">0.12</span>, <span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;(n²-1)/12 = </span><span style="color:#e6db74">{</span>bound<span style="color:#e6db74">:</span><span style="color:#e6db74">.2f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>, ha<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;right&#34;</span>, va<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;bottom&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xlim(<span style="color:#f92672">-</span><span style="color:#ae81ff">0.2</span>, n <span style="color:#f92672">-</span> <span style="color:#ae81ff">0.8</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_ylim(<span style="color:#ae81ff">0</span>, bound <span style="color:#f92672">*</span> <span style="color:#ae81ff">1.1</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_xlabel(<span style="color:#e6db74">&#34;Mean E[X]&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">11</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">&#34;Variance V(X)&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">11</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>grid(lw<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>, alpha<span style="color:#f92672">=</span><span style="color:#ae81ff">0.2</span>)
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_axisbelow(<span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Legend</span>
+</span></span><span style="display:flex;"><span>leg <span style="color:#f92672">=</span> ax<span style="color:#f92672">.</span>legend(loc<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;upper center&#34;</span>, bbox_to_anchor<span style="color:#f92672">=</span>(<span style="color:#ae81ff">0.5</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">0.11</span>), ncol<span style="color:#f92672">=</span><span style="color:#ae81ff">3</span>, frameon<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span>, markerscale<span style="color:#f92672">=</span><span style="color:#ae81ff">2.0</span>)          
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">for</span> handle <span style="color:#f92672">in</span> leg<span style="color:#f92672">.</span>legend_handles:  
+</span></span><span style="display:flex;"><span>    handle<span style="color:#f92672">.</span>set_alpha(<span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Log-concave families on </span><span style="color:#ae81ff">{{</span><span style="color:#e6db74">0,…,</span><span style="color:#e6db74">{</span>n<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span><span style="color:#e6db74">}</span><span style="color:#ae81ff">}}</span><span style="color:#e6db74">, random parameters (</span><span style="color:#e6db74">{</span>N<span style="color:#e6db74">:</span><span style="color:#e6db74">,</span><span style="color:#e6db74">}</span><span style="color:#e6db74"> draws each)&#34;</span>, loc<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;left&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">10</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>figname<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;log_concave_families&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">#plt.tight_layout()</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Save figure (2 different formats)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">if</span> figname <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> ext <span style="color:#f92672">in</span> (<span style="color:#e6db74">&#34;png&#34;</span>, <span style="color:#e6db74">&#34;pdf&#34;</span>):
+</span></span><span style="display:flex;"><span>        fig<span style="color:#f92672">.</span>savefig(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>figname<span style="color:#e6db74">}</span><span style="color:#e6db74">.</span><span style="color:#e6db74">{</span>ext<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>, dpi<span style="color:#f92672">=</span><span style="color:#ae81ff">600</span>, bbox_inches<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;tight&#34;</span>)
+</span></span><span style="display:flex;"><span>plt<span style="color:#f92672">.</span>show()
+</span></span></code></pre></div><p><img src="/post/log_concave_pmf/Log_concave_rv_bounds_2_0.png" alt="png"></p>
+<h2 id="iii-complementarity-with-max-probability-mass-inequalities">III. Complementarity with max-probability mass inequalities</h2>
+<p>Some authors have also developed inequalities that involve the maximum probability mass, \(M(X) \equiv\max_{0\leq k\leq n-1}p_k\), not the cardinality of the support set (see <a href="https://www.cambridge.org/core/journals/combinatorics-probability-and-computing/article/abs/concentration-functions-and-entropy-bounds-for-discrete-logconcave-distributions/6FE5494747FA2B309E956C93537527EE" target="_blank" rel="noopener">Bobkov et al. (2022)</a>, <a href="https://www.sciencedirect.com/science/article/abs/pii/S0012365X23003692?via%3Dihub" target="_blank" rel="noopener">Aravinda (2024)</a> or <a href="https://www.sciencedirect.com/science/article/abs/pii/S0012365X24001511?via%3Dihub" target="_blank" rel="noopener">Jakimiuk et al. (2024)</a>). For example, Jakimiuk et al. (2024) find that: \(Var(X) \leq \frac{1 - M(X)}{M(X)^2}\) (JMNS upper bound).</p>
+<p>Since \(\frac{1}{n} \leq M(X) \leq 1\) for distributions supported on \(\{0,\ldots,n-1\}\), <em>with no more information on \(M(X)\)</em>, JMNS only gives us: \(Var(X) \leq n(n-1)\), which is quite loose.</p>
+<p>But if we have information on \(M(X)\), the situation can be different. Actually, the JMNS bound and \(\frac{n^2 - 1}{12}\) are <em>complements rather than substitutes</em>. To see that, one may study \(c_n = f(M) = \frac{1 - M}{M^2}\):</p>
+<p>\begin{equation}
+\begin{split}
+c_n = \frac{1 - M}{M^2} \Leftrightarrow c_n M^2 + M - 1 = 0.
+\end{split}
+\end{equation}</p>
+<p><a href="https://julienpascal.github.io/post/bc_mc_pea/" target="_blank" rel="noopener">Once again</a>, we end up with a simple quadratic equation. Take the positive root:
+\(M^{\star}_{n} \equiv \frac{2}{1&#43;\sqrt{(n^{2}&#43;2)/3}}\)</p>
+<p>Because \(f&#39;(M) = (M - 2)/M^3 &lt; 0\), f is strictly decreasing on \((1/n, 1)\). We end up with a simple rule:</p>
+<ul>
+<li>If \(M(X) &gt; M^{\star}_{n}\), then \(f(M) &lt; c_n\). JMNS is tighter: \(Var(X) \leq (1 - M)/M^2 &lt; (n^2 - 1)/12\)</li>
+<li>If \(M(X) = M^{\star}_{n}\), then \(f(M) = c_n\). Threshold/critical case: \(Var(X) \leq (1 - M)/M^2 = (n^2 - 1)/12\)</li>
+<li>If \(M(X) &lt; M^{\star}_{n}\), then \(f(M) &gt; c_n\). cardinality-based inequality is tighther: \(Var(X) \leq (n^2 - 1)/12 &lt; (1 - M)/M^2\)</li>
+</ul>
+<p>This result can also be reframed in terms of (relative) &ldquo;peakedness&rdquo; of the r.v. \(X\). Consider the height of the peak of the pmf of \(X\) relative to that of the uniform law \(U_n\) on the same set:
+\(nM(X)=\frac{M(X)}{M(U_n)}\). We have the limit: \(\lim_{n \to \infty} n M^{\star}_{n} = \sqrt{12} \approx 3.46\). So when the r.v. \(X\) is approximately \(3.46\) times more peaked as the uniform (for large \(n\)), JMNS is tighter. Otherwise (sufficiently flat pmf), the cardinality-based inequality is tighter.</p>
+<p>I believe it&rsquo;s a neat result, which also leads to nice visualizations. The block of code illustrates the complementarity of the JMNS &amp; \(\frac{n^2 - 1}{12}\) inequalities for two families: (i) truncated geometric pmfs, that depend on the decay parameter \(\lambda\); (ii) discrete centered Gaussian pmfs, that depends on the scale parameter \(\sigma\). In both cases, when the relevant parameter crosses a threshold value, one of the two inequalities becomes tighter. See the blue (\(\frac{n^2 - 1}{12}\) tighter) versus orange areas below (JMS tighter).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># Reproduce Figure 1 in pre-print.</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">## Define a custom colormap. </span>
+</span></span><span style="display:flex;"><span>C_OURS <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;#257de0&#34;</span>   <span style="color:#75715e"># (n^2-1)/12  </span>
+</span></span><span style="display:flex;"><span>C_JMNS <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;#f47230&#34;</span>   <span style="color:#75715e"># (1-M)/M^2   </span>
+</span></span><span style="display:flex;"><span>C_VAR  <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;#222222&#34;</span>   <span style="color:#75715e"># actual variance</span>
+</span></span><span style="display:flex;"><span>C_GREY <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;#8a8a8a&#34;</span>   <span style="color:#75715e"># grey</span>
+</span></span><span style="display:flex;"><span>ALPHA_C <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.15</span>       <span style="color:#75715e"># transparency for colors</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Our upper cardinality-based upper bound for log-concave r.v. on {0, 1, ..., n-1}.</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">c</span>(n):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> (n<span style="color:#f92672">**</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">/</span> <span style="color:#ae81ff">12</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Upper bound by JMNS 2024</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">jmns</span>(M):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> (<span style="color:#ae81ff">1</span> <span style="color:#f92672">-</span> M) <span style="color:#f92672">/</span> M<span style="color:#f92672">**</span><span style="color:#ae81ff">2</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Threshold M*. If M(X) &gt; M*, JMNS tighter. If M(X) &lt;= X, cardinality-based tighter</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">M_star</span>(n):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">/</span> (<span style="color:#ae81ff">1</span> <span style="color:#f92672">+</span> np<span style="color:#f92672">.</span>sqrt((n<span style="color:#f92672">**</span><span style="color:#ae81ff">2</span> <span style="color:#f92672">+</span> <span style="color:#ae81ff">2</span>) <span style="color:#f92672">/</span> <span style="color:#ae81ff">3</span>))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Return selected stats on pmf (max and var)</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">stats</span>(p):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Calculate max_k p(k) and var(X) from pmf p
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    p <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>asarray(p)
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Safety check. pmf must sum up 1</span>
+</span></span><span style="display:flex;"><span>    total <span style="color:#f92672">=</span> p<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> np<span style="color:#f92672">.</span>isclose(total, <span style="color:#ae81ff">1.0</span>):
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">raise</span> <span style="color:#a6e22e">ValueError</span>(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;Probabilities must sum to 1.0, got </span><span style="color:#e6db74">{</span>total<span style="color:#e6db74">}</span><span style="color:#e6db74">.&#34;</span>)
+</span></span><span style="display:flex;"><span>    k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(len(p))
+</span></span><span style="display:flex;"><span>    mu <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>average(k, weights<span style="color:#f92672">=</span>p)
+</span></span><span style="display:flex;"><span>    var <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>average((k <span style="color:#f92672">-</span> mu) <span style="color:#f92672">**</span> <span style="color:#ae81ff">2</span>, weights<span style="color:#f92672">=</span>p)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> p<span style="color:#f92672">.</span>max(), var
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Truncated discrete geometric, p(k) \propto exp(-lam k), lam &gt;= 0</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">trunc_geom</span>(n, lam):                 
+</span></span><span style="display:flex;"><span>    w <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>exp(<span style="color:#f92672">-</span>lam <span style="color:#f92672">*</span> np<span style="color:#f92672">.</span>arange(n))
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> w <span style="color:#f92672">/</span> w<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Discrete centered Gaussian, # centred discrete Gaussian</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">disc_gauss</span>(n, sigma):               
+</span></span><span style="display:flex;"><span>    k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(n)
+</span></span><span style="display:flex;"><span>    w <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>exp(<span style="color:#f92672">-</span><span style="color:#ae81ff">0.5</span> <span style="color:#f92672">*</span> ((k <span style="color:#f92672">-</span> (n <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">/</span> <span style="color:#ae81ff">2</span>) <span style="color:#f92672">/</span> sigma) <span style="color:#f92672">**</span> <span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> w <span style="color:#f92672">/</span> w<span style="color:#f92672">.</span>sum()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">critical</span>(n, pmf, lo, hi):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;Parameter value at which M(parameter) = M*_n (M monotone in the parameter).
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    Use Brent&#39;s method to find it.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> brentq(<span style="color:#66d9ef">lambda</span> t: stats(pmf(n, t))[<span style="color:#ae81ff">0</span>] <span style="color:#f92672">-</span> M_star(n), lo, hi, xtol<span style="color:#f92672">=</span><span style="color:#ae81ff">1e-12</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Function to make 3-panel plot across different scenarios</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">family_figure</span>(n, pmf, grid, t_crit, snaps, xlabel, sym<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;t&#34;</span>, logx<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>, title<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>, figname<span style="color:#f92672">=</span><span style="color:#66d9ef">None</span>):
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#34;&#34;&#34;
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    A 3-panel plot to illustrate which upper bound is tigher.
+</span></span></span><span style="display:flex;"><span><span style="color:#e6db74">    &#34;&#34;&#34;</span>
+</span></span><span style="display:flex;"><span>    M <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([stats(pmf(n, t))[<span style="color:#ae81ff">0</span>] <span style="color:#66d9ef">for</span> t <span style="color:#f92672">in</span> grid])
+</span></span><span style="display:flex;"><span>    V <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([stats(pmf(n, t))[<span style="color:#ae81ff">1</span>] <span style="color:#66d9ef">for</span> t <span style="color:#f92672">in</span> grid])
+</span></span><span style="display:flex;"><span>    Ms <span style="color:#f92672">=</span> M_star(n) <span style="color:#75715e">#threshold value for M</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Try to find the right size for the plot</span>
+</span></span><span style="display:flex;"><span>    base_width <span style="color:#f92672">=</span> <span style="color:#ae81ff">7.0</span>
+</span></span><span style="display:flex;"><span>    plot_scale <span style="color:#f92672">=</span> <span style="color:#ae81ff">3.0</span>
+</span></span><span style="display:flex;"><span>    ratio_plot <span style="color:#f92672">=</span> <span style="color:#ae81ff">3.2</span>  <span style="color:#75715e"># width / height</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    width <span style="color:#f92672">=</span> plot_scale <span style="color:#f92672">*</span> base_width
+</span></span><span style="display:flex;"><span>    height <span style="color:#f92672">=</span> width <span style="color:#f92672">/</span> ratio_plot
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    fig, axes <span style="color:#f92672">=</span> plt<span style="color:#f92672">.</span>subplots(<span style="color:#ae81ff">1</span>, <span style="color:#ae81ff">3</span>, figsize<span style="color:#f92672">=</span>(width, height) )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">shade</span>(ax, use_labels<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>):
+</span></span><span style="display:flex;"><span>        is_ours <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>asarray(M[:<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>] <span style="color:#f92672">&lt;</span> Ms)
+</span></span><span style="display:flex;"><span>        changes <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>flatnonzero(np<span style="color:#f92672">.</span>diff(is_ours)) <span style="color:#f92672">+</span> <span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>        bounds <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>concatenate(([<span style="color:#ae81ff">0</span>], changes, [len(is_ours)]))
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        labeled_ours <span style="color:#f92672">=</span> labeled_jmns <span style="color:#f92672">=</span> <span style="color:#66d9ef">False</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> s, e <span style="color:#f92672">in</span> zip(bounds[:<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>], bounds[<span style="color:#ae81ff">1</span>:]):
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">if</span> is_ours[s]:
+</span></span><span style="display:flex;"><span>                lbl <span style="color:#f92672">=</span> <span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;$(n^2-1)/12$ tighter&#34;</span> <span style="color:#66d9ef">if</span> (use_labels <span style="color:#f92672">and</span> <span style="color:#f92672">not</span> labeled_ours) <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>                labeled_ours <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>                ax<span style="color:#f92672">.</span>axvspan(grid[s], grid[e],
+</span></span><span style="display:flex;"><span>                    facecolor<span style="color:#f92672">=</span>mcolors<span style="color:#f92672">.</span>to_rgba(C_OURS, ALPHA_C),
+</span></span><span style="display:flex;"><span>                    edgecolor<span style="color:#f92672">=</span>mcolors<span style="color:#f92672">.</span>to_rgba(C_OURS, <span style="color:#ae81ff">0.50</span>),
+</span></span><span style="display:flex;"><span>                    hatch<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;///&#34;</span>, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>, label<span style="color:#f92672">=</span>lbl,
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>            <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>                lbl <span style="color:#f92672">=</span> <span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;$(1-M)/M^2$ tighter&#34;</span> <span style="color:#66d9ef">if</span> (use_labels <span style="color:#f92672">and</span> <span style="color:#f92672">not</span> labeled_jmns) <span style="color:#66d9ef">else</span> <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>                labeled_jmns <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
+</span></span><span style="display:flex;"><span>                ax<span style="color:#f92672">.</span>axvspan(grid[s], grid[e],
+</span></span><span style="display:flex;"><span>                    facecolor<span style="color:#f92672">=</span>mcolors<span style="color:#f92672">.</span>to_rgba(C_JMNS, ALPHA_C),
+</span></span><span style="display:flex;"><span>                    edgecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;none&#34;</span>, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">0</span>,label<span style="color:#f92672">=</span>lbl,
+</span></span><span style="display:flex;"><span>                )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ax<span style="color:#f92672">.</span>axvline(t_crit, color<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;#333333&#34;</span>, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span>)
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> logx:
+</span></span><span style="display:flex;"><span>            ax<span style="color:#f92672">.</span>set_xscale(<span style="color:#e6db74">&#34;log&#34;</span>)
+</span></span><span style="display:flex;"><span>        ax<span style="color:#f92672">.</span>set_xlim(grid[<span style="color:#ae81ff">0</span>], grid[<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span>])
+</span></span><span style="display:flex;"><span>        ax<span style="color:#f92672">.</span>set_xlabel(xlabel)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Panel 1. Peakedness and selected parameters (decay or scale).</span>
+</span></span><span style="display:flex;"><span>    ax <span style="color:#f92672">=</span> axes[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>    shade(ax, use_labels<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>plot(grid, n <span style="color:#f92672">*</span> M, color<span style="color:#f92672">=</span>C_VAR, label<span style="color:#f92672">=</span><span style="color:#e6db74">rf</span><span style="color:#e6db74">&#34;$nM(</span><span style="color:#e6db74">{</span>sym<span style="color:#e6db74">}</span><span style="color:#e6db74">)$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>axhline(n <span style="color:#f92672">*</span> Ms, color<span style="color:#f92672">=</span>C_GREY, ls<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;--&#34;</span>, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">1.5</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">fr</span><span style="color:#e6db74">&#34;$nM^*=</span><span style="color:#e6db74">{</span>n<span style="color:#f92672">*</span>Ms<span style="color:#e6db74">:</span><span style="color:#e6db74">.2f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;peakedness $nM$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">&#34;(a) Peakedness&#34;</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    leg <span style="color:#f92672">=</span> ax<span style="color:#f92672">.</span>legend(loc<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;best&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">9</span>, framealpha<span style="color:#f92672">=</span><span style="color:#ae81ff">1.0</span>, facecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;white&#34;</span>, edgecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.8&#34;</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> h <span style="color:#f92672">in</span> leg<span style="color:#f92672">.</span>legend_handles:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> isinstance(h, plt<span style="color:#f92672">.</span>Line2D):
+</span></span><span style="display:flex;"><span>            h<span style="color:#f92672">.</span>set_alpha(<span style="color:#ae81ff">0.35</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Panel 2. Variance and variance bounds</span>
+</span></span><span style="display:flex;"><span>    ax <span style="color:#f92672">=</span> axes[<span style="color:#ae81ff">1</span>]
+</span></span><span style="display:flex;"><span>    shade(ax)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>plot(grid, np<span style="color:#f92672">.</span>full_like(grid, c(n), dtype<span style="color:#f92672">=</span>float), color<span style="color:#f92672">=</span>C_OURS, label<span style="color:#f92672">=</span><span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;$(n^2-1)/12$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>plot(grid, jmns(M), color<span style="color:#f92672">=</span>C_JMNS, ls<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;-.&#34;</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;$(1-M)/M^2$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>plot(grid, V, color<span style="color:#f92672">=</span>C_VAR, lw<span style="color:#f92672">=</span><span style="color:#ae81ff">1.6</span>, ls<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;--&#34;</span>, label<span style="color:#f92672">=</span><span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;$\mathrm</span><span style="color:#e6db74">{Var}</span><span style="color:#e6db74">(X)$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_yscale(<span style="color:#e6db74">&#34;log&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_ylim(max(<span style="color:#ae81ff">1e-3</span>, V[V <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>min() <span style="color:#f92672">*</span> <span style="color:#ae81ff">0.5</span>), jmns(M)<span style="color:#f92672">.</span>max() <span style="color:#f92672">*</span> <span style="color:#ae81ff">1.5</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">&#34;variance (log scale)&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">&#34;(b) Bounds and variance&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>legend(loc<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;best&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">9</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Panel 3: show a &#34;flat&#34; member, a &#34;peaked&#34; member, and &#34;critical&#34; member, for which bother inequalities are equivalent</span>
+</span></span><span style="display:flex;"><span>    ax <span style="color:#f92672">=</span> axes[<span style="color:#ae81ff">2</span>]
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_axisbelow(<span style="color:#66d9ef">True</span>)  <span style="color:#75715e"># draw grid lines behind the bars and hatches</span>
+</span></span><span style="display:flex;"><span>    k <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>arange(n)
+</span></span><span style="display:flex;"><span>    width <span style="color:#f92672">=</span> <span style="color:#ae81ff">0.27</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># barplots</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">for</span> j, (t, lab) <span style="color:#f92672">in</span> enumerate(zip(snaps, [<span style="color:#e6db74">&#34;flat&#34;</span>, <span style="color:#e6db74">&#34;critical&#34;</span>, <span style="color:#e6db74">&#34;peaked&#34;</span>])):
+</span></span><span style="display:flex;"><span>        p <span style="color:#f92672">=</span> pmf(n, t)
+</span></span><span style="display:flex;"><span>        Mt <span style="color:#f92672">=</span> stats(p)[<span style="color:#ae81ff">0</span>]
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">if</span> lab <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;critical&#34;</span>:
+</span></span><span style="display:flex;"><span>            col, hatch <span style="color:#f92672">=</span> C_GREY, <span style="color:#e6db74">&#34;...&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">elif</span> Mt <span style="color:#f92672">&lt;</span> Ms:
+</span></span><span style="display:flex;"><span>            col, hatch <span style="color:#f92672">=</span> C_OURS, <span style="color:#e6db74">&#34;///&#34;</span>
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">else</span>:
+</span></span><span style="display:flex;"><span>            col, hatch <span style="color:#f92672">=</span> C_JMNS, <span style="color:#66d9ef">None</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        ax<span style="color:#f92672">.</span>bar(k <span style="color:#f92672">+</span> (j <span style="color:#f92672">-</span> <span style="color:#ae81ff">1</span>) <span style="color:#f92672">*</span> width, p, width<span style="color:#f92672">=</span>width,
+</span></span><span style="display:flex;"><span>            facecolor<span style="color:#f92672">=</span>mcolors<span style="color:#f92672">.</span>to_rgba(col, <span style="color:#ae81ff">0.75</span>),  edgecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;#222222&#34;</span>,
+</span></span><span style="display:flex;"><span>            linewidth<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>, hatch<span style="color:#f92672">=</span>hatch, label<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>lab<span style="color:#e6db74">}</span><span style="color:#e6db74">: </span><span style="color:#e6db74">{</span>sym<span style="color:#e6db74">}</span><span style="color:#e6db74">=</span><span style="color:#e6db74">{</span>t<span style="color:#e6db74">:</span><span style="color:#e6db74">.3g</span><span style="color:#e6db74">}</span><span style="color:#e6db74">, nM=</span><span style="color:#e6db74">{</span>n<span style="color:#f92672">*</span>Mt<span style="color:#e6db74">:</span><span style="color:#e6db74">.2f</span><span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>,
+</span></span><span style="display:flex;"><span>        )
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>xaxis<span style="color:#f92672">.</span>set_major_locator(plt<span style="color:#f92672">.</span>MaxNLocator(integer<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>))
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_xlabel(<span style="color:#e6db74">&#34;$k$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_ylabel(<span style="color:#e6db74">&#34;$p(k)$&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_title(<span style="color:#e6db74">&#34;(c) Three members of the family&#34;</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>grid(axis<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;x&#34;</span>, visible<span style="color:#f92672">=</span><span style="color:#66d9ef">False</span>)
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>legend(loc<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;best&#34;</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">8.5</span>, framealpha<span style="color:#f92672">=</span><span style="color:#ae81ff">1.0</span>, facecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;white&#34;</span>, edgecolor<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;0.8&#34;</span>)  
+</span></span><span style="display:flex;"><span>    pad_x_lim<span style="color:#f92672">=</span><span style="color:#ae81ff">0.8</span>
+</span></span><span style="display:flex;"><span>    ax<span style="color:#f92672">.</span>set_xlim(<span style="color:#ae81ff">0</span> <span style="color:#f92672">-</span> pad_x_lim, n<span style="color:#f92672">-</span><span style="color:#ae81ff">1</span> <span style="color:#f92672">+</span> pad_x_lim) <span style="color:#75715e">#avoid displaying too large x-axis.</span>
+</span></span><span style="display:flex;"><span>    
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> suptitle <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>        fig<span style="color:#f92672">.</span>suptitle(title, y<span style="color:#f92672">=</span><span style="color:#ae81ff">1.02</span>, fontsize<span style="color:#f92672">=</span><span style="color:#ae81ff">12</span>)
+</span></span><span style="display:flex;"><span>        
+</span></span><span style="display:flex;"><span>    plt<span style="color:#f92672">.</span>tight_layout()
+</span></span><span style="display:flex;"><span>    <span style="color:#75715e"># Save figure (2 different formats)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> figname <span style="color:#f92672">is</span> <span style="color:#f92672">not</span> <span style="color:#66d9ef">None</span>:
+</span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">for</span> ext <span style="color:#f92672">in</span> (<span style="color:#e6db74">&#34;png&#34;</span>, <span style="color:#e6db74">&#34;pdf&#34;</span>):
+</span></span><span style="display:flex;"><span>            fig<span style="color:#f92672">.</span>savefig(<span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">{</span>figname<span style="color:#e6db74">}</span><span style="color:#e6db74">.</span><span style="color:#e6db74">{</span>ext<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>, dpi<span style="color:#f92672">=</span><span style="color:#ae81ff">600</span>, bbox_inches<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;tight&#34;</span>)
+</span></span><span style="display:flex;"><span>    plt<span style="color:#f92672">.</span>show()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>n <span style="color:#f92672">=</span> <span style="color:#ae81ff">11</span> <span style="color:#75715e">#number of points for the support {0, 1, ..., n-1}. </span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># A. Truncated geometric family</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Find the critical value for lambda, where (n^2 - 1 )/ 12 = (M - 1) / M^2</span>
+</span></span><span style="display:flex;"><span>lam_c <span style="color:#f92672">=</span> critical(n, trunc_geom, <span style="color:#ae81ff">1e-9</span>, <span style="color:#ae81ff">50</span>)
+</span></span><span style="display:flex;"><span>grid <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>linspace(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">1.0</span>, <span style="color:#ae81ff">1000</span>)
+</span></span><span style="display:flex;"><span>suptitle <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span> <span style="color:#75715e">#Can add a title</span>
+</span></span><span style="display:flex;"><span>family_figure(n, trunc_geom, grid, lam_c, [<span style="color:#ae81ff">0.0</span>, lam_c, <span style="color:#ae81ff">0.5</span>], <span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;decay rate $\lambda$&#34;</span>, sym<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;λ&#34;</span>, title<span style="color:#f92672">=</span>suptitle, figname<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;truncated_geometric_</span><span style="color:#e6db74">{</span>n<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># discrete centered Gaussian family</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Discrete centered Gaussian</span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Find the critical value for sigma, where both (n^2 - 1 )/ 12 = (M - 1) / M^2</span>
+</span></span><span style="display:flex;"><span>s_c <span style="color:#f92672">=</span> critical(n, disc_gauss, <span style="color:#ae81ff">0.05</span>, <span style="color:#ae81ff">50</span> <span style="color:#f92672">*</span> n)
+</span></span><span style="display:flex;"><span>grid <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>geomspace(<span style="color:#ae81ff">0.4</span>, <span style="color:#ae81ff">3</span> <span style="color:#f92672">*</span> n, <span style="color:#ae81ff">1000</span>)
+</span></span><span style="display:flex;"><span>target_sigma_flat <span style="color:#f92672">=</span> <span style="color:#ae81ff">50</span><span style="color:#f92672">/</span><span style="color:#ae81ff">11</span> <span style="color:#75715e">#flat is for sigma=50. </span>
+</span></span><span style="display:flex;"><span>family_figure(n, disc_gauss, grid, s_c, [target_sigma_flat <span style="color:#f92672">*</span> n, s_c, <span style="color:#ae81ff">1.0</span>], <span style="color:#e6db74">r</span><span style="color:#e6db74">&#34;Scale parameter $\sigma$ (log scale)&#34;</span>, sym<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;σ&#34;</span>, logx<span style="color:#f92672">=</span><span style="color:#66d9ef">True</span>, title<span style="color:#f92672">=</span>suptitle, figname<span style="color:#f92672">=</span><span style="color:#e6db74">f</span><span style="color:#e6db74">&#34;discrete_gaussian_</span><span style="color:#e6db74">{</span>n<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>)
+</span></span></code></pre></div><p><img src="/post/log_concave_pmf/Log_concave_rv_bounds_4_0.png" alt="png"></p>
+<p><img src="/post/log_concave_pmf/Log_concave_rv_bounds_4_1.png" alt="png"></p>
+<h3 id="extensions--consequences">Extensions &amp; consequences</h3>
+<ul>
+<li>
+<p>Log-concavity is preserved under many operations. This leads to applications in finite-sample nonparametric inference under a log-concave &ldquo;shape restriction&rdquo; (see <a href="https://zenodo.org/records/25183281" target="_blank" rel="noopener">here</a>).</p>
+</li>
+<li>
+<p>\(Var(X)\le (n^2-1)/12\) for log-concave r.v. has a natural &ldquo;translation&rdquo; into the world of non-negative log-concave sequences (\(a_0, a_1,\ldots,a_{n-1} \geq 0\); \(a^2_k \geq a_{k-1} a_{k&#43;1}\); no internal zeros), which appear in a purely algebraic framework (Section 4 of <a href="https://arxiv.org/pdf/2007.11030" target="_blank" rel="noopener">Bobkov et al. 2022</a>).</p>
+</li>
+</ul>
+\[\sum_{0\leq i&lt;j&lt;n}(j-i)^2a_i a_j \leq \frac{n^2-1}{12} \Big(\sum_{k=0}^{n-1} a_k \Big)^2.\tag{4}\]<p>Define \(S_{j} = \sum_{k=0}^{n-1} k^{j} a_k\) and assume \(S_0&gt;0\). By construction \(p_k=\frac{a_k}{S_0}\) is a valid pmf on \(\{0,\ldots,n-1\}\). \(Var(X)=E[X^2] - E[X]^2 = \frac{S_0 S_2-S_1^2}{S_0^2} \leq \frac{n^2 - 1}{12}.\) Rearrange and use the <a href="https://en.wikipedia.org/wiki/Variance#Definition" target="_blank" rel="noopener">pairwise squared distance representation</a> for \(Var(X)\) to get (4).</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Adrien Saumard. Jon A. Wellner. &ldquo;Log-concavity and strong log-concavity: A review.&rdquo; Statist. Surv. 8 45 - 114, 2014. <a href="https://doi.org/10.1214/14-SS107" target="_blank" rel="noopener">https://doi.org/10.1214/14-SS107</a></li>
+<li>Aravinda, Heshan. &ldquo;Entropy-variance inequalities for discrete log-concave random variables via degree of freedom.&rdquo; Discrete Mathematics 347.1 (2024): 113683.</li>
+<li>Bagnoli, M., Bergstrom, T. Log-concave probability and its applications. Economic Theory 26, 445–469 (2005). <a href="https://doi.org/10.1007/s00199-004-0514-4" target="_blank" rel="noopener">https://doi.org/10.1007/s00199-004-0514-4</a></li>
+<li>Bobkov, Sergey G., Arnaud Marsiglietti, and James Melbourne. &ldquo;Concentration functions and entropy bounds for discrete log-concave distributions.&rdquo; Combinatorics, Probability and Computing 31.1 (2022): 54-72.</li>
+<li>de Clippel, G., Eliaz, K., &amp; Rozen, K. (2014). Competing for Consumer Inattention. Journal of Political Economy, 122(6), 1203–1234. <a href="https://doi.org/10.1086/677253" target="_blank" rel="noopener">https://doi.org/10.1086/677253</a></li>
+<li>Jacobson, H. I. (1969). The Maximum Variance of Restricted Unimodal Distributions. The Annals of Mathematical Statistics, 40(5), 1746–1752. <a href="http://www.jstor.org/stable/2239561" target="_blank" rel="noopener">http://www.jstor.org/stable/2239561</a></li>
+<li>Jakimiuk, J., Murawski, D., Nayar, P., &amp; Słobodianiuk, S. (2024). Log-concavity and discrete degrees of freedom. Discrete Mathematics, 347(6), 114020.</li>
+<li>Kleinrock, Leonard. Queueing systems: theory. Vol. 2. wiley, 1974.</li>
+<li>Pascal, J. (2026). Sharp variance and sub-Gaussian bounds for finite log-concave distributions. Zenodo. <a href="https://doi.org/10.5281/zenodo.25183281" target="_blank" rel="noopener">https://doi.org/10.5281/zenodo.25183281</a></li>
+<li>Seaman Jr, John W., Patrick S. Odell, and Dean M. Young. &ldquo;Maximum variance unimodal distributions.&rdquo; Statistics &amp; probability letters 3.5 (1985): 255-260.</li>
+<li>Seaman Jr, John W., Dean M. Young, and Virgil R. Marco. &ldquo;A note on improved variance bounds for certain bounded unimodal distributions.&rdquo; Statistics &amp; probability letters 4.6 (1986): 273-274.</li>
+</ul>
+
+    </div>
+
+    
+
+
+<div class="article-tags">
+  
+  <a class="badge badge-light" href="/tags/log-concavity/">Log-concavity</a>
+  
+  <a class="badge badge-light" href="/tags/variance-bounds/">Variance bounds</a>
+  
+</div>
+
+
+
+
+    
+      
+
+
+
+
+
+
+  
+
+
+
+
+
+
+
+<div class="media author-card" itemscope itemtype="http://schema.org/Person">
+  
+  
+  <img class="portrait mr-3" src="/author/admin/avatar_hu_9b9420c305f4c850.jpg" itemprop="image" alt="Avatar">
+  
+
+  <div class="media-body">
+    <h5 class="card-title" itemprop="name"><a href="/authors/admin">Julien Pascal, PhD</a></h5>
+    <h6 class="card-subtitle">Economist</h6>
+    
+    <ul class="network-icon" aria-hidden="true">
+      
+      
+      
+      
+        
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://twitter.com/Juli3nPascal" target="_blank" rel="noopener">
+          <i class="fab fa-twitter"></i>
+        </a>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://scholar.google.com/citations?user=GLpf1WoAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener">
+          <i class="ai ai-google-scholar"></i>
+        </a>
+      </li>
+      
+      
+      
+      
+        
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://github.com/JulienPascal" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i>
+        </a>
+      </li>
+      
+      
+      
+      
+        
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://www.linkedin.com/in/julien-pascal-62a322aa/" target="_blank" rel="noopener">
+          <i class="fab fa-linkedin"></i>
+        </a>
+      </li>
+      
+      
+      
+      
+        
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://medium.com/@julien.pascal" target="_blank" rel="noopener">
+          <i class="fab fa-medium"></i>
+        </a>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+        
+      
+      <li>
+        <a itemprop="sameAs" href="https://orcid.org/0000-0003-4818-3179" target="_blank" rel="noopener">
+          <i class="ai ai-orcid"></i>
+        </a>
+      </li>
+      
+    </ul>
+  </div>
+</div>
+
+
+
+      
+      
+    
+
+    
+
+    
+
+
+  </div>
+</article>
+
+<div class="container">
+  <footer class="site-footer">
+  
+
+  <p class="powered-by">
+    © 2017 Julien Pascal &middot; 
+
+    Powered by the
+    <a href="https://sourcethemes.com/academic/" target="_blank" rel="noopener">Academic theme</a> for
+    <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a>.
+
+    
+    <span class="float-right" aria-hidden="true">
+      <a href="#" id="back_to_top">
+        <span class="button_icon">
+          <i class="fas fa-chevron-up fa-2x"></i>
+        </span>
+      </a>
+    </span>
+    
+  </p>
+</footer>
+
+</div>
+
+
+<div id="modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Cite</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <pre><code class="tex hljs"></code></pre>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-outline-primary my-1 js-copy-cite" href="#" target="_blank">
+          <i class="fas fa-copy"></i> Copy
+        </a>
+        <a class="btn btn-outline-primary my-1 js-download-cite" href="#" target="_blank">
+          <i class="fas fa-download"></i> Download
+        </a>
+        <div id="modal-error"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+    
+    
+    <script src="/js/mathjax-config.js"></script>
+    
+
+    
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js" integrity="sha512-+NqPlbbtM1QqiK8ZAo4Yrj2c4lNQoGv8P79DPtKzj++l5jnN39rHA/xsqn8zE9l0uSoxaCdrOgFs6yjyfbBxSg==" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js" integrity="sha256-lqvxZrPLtfffUl2G/e7szqSvPBILGbwmsGE1MKlOi0Q=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha256-VsEqElsCHSGmnmHXGQzvoWjWwoznFSZc6hs7ARLRacQ=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.isotope/3.0.6/isotope.pkgd.min.js" integrity="sha256-CBrpuqrMhXwcLLUd5tvQ4euBHCdh7wGlDfNz8vbu/iI=" crossorigin="anonymous"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.2.5/jquery.fancybox.min.js" integrity="sha256-X5PoE3KU5l+JcX+w09p/wHl9AzK333C4hJ2I9S5mD4M=" crossorigin="anonymous"></script>
+
+      
+        
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/highlight.min.js" integrity="sha256-/BfiIkHlHoVihZdc6TFuj7MmJ0TWcWsMXkeDFwhi0zw=" crossorigin="anonymous"></script>
+        
+        <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/julia.min.js"></script>
+        
+        <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/python.min.js"></script>
+        
+        <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/shell.min.js"></script>
+        
+        <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/9.12.0/languages/r.min.js"></script>
+        
+      
+
+      
+      
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS_CHTML-full" integrity="sha256-GhM+5JHb6QUzOQPXSJLEWP7R73CbkisjzK5Eyij4U9w=" crossorigin="anonymous" async></script>
+      
+    
+
+    
+    
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.2.0/leaflet.js" integrity="sha512-lInM/apFSqyy1o6s89K4iQUKg6ppXEgsVxT35HbzUupEVRh2Eu9Wdl4tHj7dZO0s1uvplcYGmt3498TtHq+log==" crossorigin="anonymous"></script>
+    
+
+    
+    
+    
+
+    
+    
+    <script>hljs.initHighlightingOnLoad();</script>
+    
+
+    
+    
+    <script>
+      const search_index_filename = "/index.json";
+      const i18n = {
+        'placeholder': "Search...",
+        'results': "results found",
+        'no_results': "No results found"
+      };
+      const content_type = {
+        'post': "Posts",
+        'project': "Projects",
+        'publication' : "Publications",
+        'talk' : "Talks"
+        };
+    </script>
+    
+
+    
+    
+
+    
+    
+    <script id="search-hit-fuse-template" type="text/x-template">
+      <div class="search-hit" id="summary-{{key}}">
+      <div class="search-hit-content">
+        <div class="search-hit-name">
+          <a href="{{relpermalink}}">{{title}}</a>
+          <div class="article-metadata search-hit-type">{{type}}</div>
+          <p class="search-hit-description">{{snippet}}</p>
+        </div>
+      </div>
+      </div>
+    </script>
+    
+
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fuse.js/3.2.1/fuse.min.js" integrity="sha256-VzgmKYmhsGNNN4Ph1kMW+BjoYJM2jV5i4IlFoeZA9XI=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/jquery.mark.min.js" integrity="sha256-4HLtjeVgH0eIB3aZ9mLYF6E8oU5chNdjU6p6rrXpl9U=" crossorigin="anonymous"></script>
+    
+
+    
+    
+
+    
+    
+    
+    
+    
+    
+    
+      
+    
+    
+    
+    
+    <script src="/js/academic.min.ea162ce936ff5c0b54d2273f03a9367e.js"></script>
+
+  </body>
+</html>
+

@@ -6,8 +6,26 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>&amp;copy; 2017 Julien Pascal</copyright>
-    <lastBuildDate>Wed, 03 Dec 2025 15:51:54 +0100</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0100</lastBuildDate>
     <atom:link href="https://julienpascal.github.io/tags/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Log-Concavity</title>
+      <link>https://julienpascal.github.io/tags/log-concavity/</link>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0100</pubDate>
+      
+      <guid>https://julienpascal.github.io/tags/log-concavity/</guid>
+      <description></description>
+    </item>
+    
+    <item>
+      <title>Variance Bounds</title>
+      <link>https://julienpascal.github.io/tags/variance-bounds/</link>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0100</pubDate>
+      
+      <guid>https://julienpascal.github.io/tags/variance-bounds/</guid>
+      <description></description>
+    </item>
     
     <item>
       <title>Dynamic Programming</title>
@@ -123,24 +141,6 @@
       <pubDate>Wed, 26 Jul 2023 15:51:54 +0100</pubDate>
       
       <guid>https://julienpascal.github.io/tags/efficiency/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Labor</title>
-      <link>https://julienpascal.github.io/tags/labor/</link>
-      <pubDate>Wed, 26 Jul 2023 15:51:54 +0100</pubDate>
-      
-      <guid>https://julienpascal.github.io/tags/labor/</guid>
-      <description></description>
-    </item>
-    
-    <item>
-      <title>Migration</title>
-      <link>https://julienpascal.github.io/tags/migration/</link>
-      <pubDate>Wed, 26 Jul 2023 15:51:54 +0100</pubDate>
-      
-      <guid>https://julienpascal.github.io/tags/migration/</guid>
       <description></description>
     </item>
     
